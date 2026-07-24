@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Elas — Um tesouro para a sua alma</title>
+<meta name="description" content="Espaço de estudo bíblico para a mulher cristã. Um tesouro para a sua alma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== Base do app próprio (variáveis que antes vinham do Gamaliel) ===== */
+:root{
+  --panel:#fffbf8;
+  --line:#ecd2cb;
+  --parchment:#f6ece4;
+  --brass:#8a6a2f;
+  --brass-bright:#c9a85c;
+  --serif-display:'EB Garamond',Georgia,serif;
+  --serif-titulo:'EB Garamond',Georgia,serif;
+  --serif-corpo:'Spectral',Georgia,serif;
+  --sombra-alta:0 2px 4px rgba(60,46,20,.1),0 18px 48px rgba(60,46,20,.18);
+  --dourado-foil:linear-gradient(105deg,#8a6a2f 0%,#c9a85c 38%,#e8d093 50%,#c9a85c 62%,#8a6a2f 100%);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--parchment);font-family:var(--serif-corpo);-webkit-font-smoothing:antialiased}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+  /* ===== Entre Elas — pílula rubi na topbar + painel sobreposto (aditivo) ===== */
+  .elas-pill{display:inline-flex;align-items:center;gap:7px;background:color-mix(in srgb,#a8253c 7%,var(--panel));border:1px solid color-mix(in srgb,#a8253c 42%,var(--line));color:#a8253c;border-radius:20px;padding:7px 14px 6px;font-family:'EB Garamond',serif;font-weight:600;font-size:14.5px;letter-spacing:.01em;line-height:1;cursor:pointer;transition:.18s}
+  .elas-pill:hover{background:color-mix(in srgb,#a8253c 13%,var(--panel));border-color:#a8253c;transform:translateY(-1px)}
+  .elas-pill .gm-gema{width:15px;height:15px;flex:none}
+  .elas-novo{font-family:'EB Garamond',serif;font-size:8.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff;background:linear-gradient(180deg,var(--brass-bright),var(--brass));border-radius:20px;padding:2px 6px 1px;line-height:1;margin-left:2px;position:relative;top:-1px;box-shadow:0 1px 3px rgba(122,94,40,.4)}
+  body.dark .elas-pill{color:#e79aa6;border-color:color-mix(in srgb,#e79aa6 42%,var(--line));background:color-mix(in srgb,#e79aa6 10%,var(--panel))}
+  body.dark .elas-pill:hover{border-color:#e79aa6;background:color-mix(in srgb,#e79aa6 16%,var(--panel))}
+  #gmEntreElas{position:fixed;inset:0;z-index:150;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    --rs-blush:#fbefec;--rs-panel:#fffbf8;--rs-panel-edge:#efd6cf;--rs-ink:#4b3a42;--rs-ink-soft:#8a7079;--rs-ink-faint:#b39aa4;
+    --rs-rose:#a8253c;--rs-rose-deep:#8a1a2c;--rs-rose-lt:#cf7c86;--rs-gold:#a8843f;--rs-gold-lt:#c9a85c;--rs-line:#ecd2cb;
+    --serif-display:'EB Garamond',serif;--serif-titulo:'EB Garamond',serif;--serif-corpo:'Spectral',serif;--sombra-alta:0 2px 4px rgba(60,46,20,.1),0 18px 48px rgba(60,46,20,.18);--dourado-foil:linear-gradient(105deg,#8a6a2f 0%,#c9a85c 38%,#e8d093 50%,#c9a85c 62%,#8a6a2f 100%);background:radial-gradient(1200px 600px at 80% -10%,rgba(189,154,82,.14),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(110,39,48,.10),transparent 55%),var(--parchment)}
+  #gmEntreElas.open{display:block;animation:fade .3s ease}
+  .rs-close{position:fixed;top:16px;right:18px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rs-panel-edge);background:var(--rs-panel);color:var(--rs-rose-deep);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 8px 20px -10px rgba(150,42,54,.5)}
+  .rs-close:hover{background:#fff;transform:scale(1.05)}
+  .rs-page{max-width:1000px;margin:0 auto;padding:26px 18px 90px}
+  .rs-wrap{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--rs-panel-edge);box-shadow:var(--sombra-alta);
+    padding:clamp(26px,4vw,52px) clamp(20px,4vw,48px) clamp(34px,5vw,56px);color:var(--rs-ink);
+    background:radial-gradient(900px 520px at 82% -8%,rgba(217,138,166,.28),transparent 60%),radial-gradient(760px 460px at -8% 106%,rgba(138,161,122,.16),transparent 55%),linear-gradient(180deg,#fdf4f0,var(--rs-blush))}
+  .rs-hero{text-align:center;max-width:720px;margin:0 auto;position:relative;z-index:1}
+  .rs-emblem{width:92px;height:92px;margin:0 auto 6px}
+  .rs-badge{display:inline-block;font-family:var(--serif-titulo);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#7c5f28;background:linear-gradient(105deg,#e8d093,#c9a85c);border-radius:99px;padding:4px 14px;margin-bottom:8px;box-shadow:0 2px 8px rgba(122,94,40,.3)}
+  .rs-kicker{font-family:var(--serif-corpo);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--rs-rose);font-weight:600}
+  .rs-hero h2{font-family:var(--serif-display);font-weight:600;font-size:clamp(34px,6vw,56px);color:var(--rs-rose-deep);line-height:1.04;margin:6px 0 4px}
+  .rs-by{font-family:var(--serif-titulo);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rs-ink-faint)}
+  .rs-verse{font-family:var(--serif-display);font-style:italic;font-size:clamp(19px,2.8vw,25px);color:var(--rs-rose);margin:16px auto 0;max-width:520px;line-height:1.4}
+  .rs-verse span{display:block;font-family:var(--serif-corpo);font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rs-ink-faint);margin-top:8px}
+  .rs-rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--rs-rose-lt);margin:26px 0}
+  .rs-rule::before,.rs-rule::after{content:"";height:1px;flex:0 0 90px;background:linear-gradient(90deg,transparent,var(--rs-rose-lt))}
+  .rs-rule::after{transform:scaleX(-1)}
+  .rs-rule svg{width:26px;height:18px}
+  .rs-composer{max-width:620px;margin:22px auto 0;position:relative;z-index:1}
+  .rs-cbox{display:flex;align-items:center;gap:11px;background:var(--rs-panel);border:1px solid var(--rs-panel-edge);border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 14px 34px -24px rgba(150,42,54,.5)}
+  .rs-cbox input{flex:1;border:none;background:none;outline:none;font-family:var(--serif-corpo);font-size:15px;color:var(--rs-ink)}
+  .rs-cbox input::placeholder{color:var(--rs-ink-faint);font-style:italic}
+  .rs-cbox .send{width:46px;height:46px;flex:none;border:none;border-radius:50%;display:grid;place-items:center;color:#fff;cursor:pointer;background:radial-gradient(circle at 36% 30%,var(--rs-rose-lt),var(--rs-rose) 70%,var(--rs-rose-deep))}
+  .rs-cbox .send:hover{transform:translateY(-1px)}
+  .rs-devo{max-width:620px;margin:26px auto 0;position:relative;z-index:1;background:linear-gradient(160deg,#fff7f2,var(--rs-panel));border:1px solid var(--rs-panel-edge);border-radius:20px;padding:22px 24px;box-shadow:0 18px 40px -28px rgba(150,42,54,.5)}
+  .rs-devo-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--serif-titulo);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--rs-rose);font-weight:600}
+  .rs-devo-tag svg{width:16px;height:16px}
+  .rs-devo-verse{font-family:var(--serif-display);font-style:italic;font-size:19px;color:var(--rs-rose-deep);margin:10px 0 2px;line-height:1.38}
+  .rs-devo-ref{display:block;font-family:var(--serif-corpo);font-style:normal;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--rs-ink-faint);margin-top:6px}
+  .rs-devo-text{font-size:13.5px;color:var(--rs-ink-soft);line-height:1.6;margin:12px 0 0}
+  .rs-devo-btn{margin-top:16px;font-family:var(--serif-titulo);font-size:13px;letter-spacing:.03em;color:#fff6f2;background:linear-gradient(180deg,var(--rs-rose),var(--rs-rose-deep));border:none;border-radius:22px;padding:9px 20px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(150,42,54,.6)}
+  .rs-devo-btn:hover{transform:translateY(-2px)}
+  .rs-devo-mais{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--rs-panel-edge)}
+  .rs-devo-mais.aberto{display:block}
+  .rs-devo-oracao{font-family:var(--serif-corpo);font-style:italic;font-size:13.5px;color:var(--rs-ink-soft);line-height:1.62}
+  .rs-sec{margin-top:40px;position:relative;z-index:1}
+  .rs-sec h3{font-family:var(--serif-display);font-weight:600;font-size:30px;color:var(--rs-rose-deep);text-align:center;margin:0 0 4px}
+  .rs-sub{text-align:center;color:var(--rs-ink-soft);font-size:14px;margin-bottom:20px}
+  .rs-themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+  .rs-theme{background:linear-gradient(180deg,var(--rs-panel),#fdefe9);border:1px solid var(--rs-panel-edge);border-radius:18px;padding:18px 18px 16px;box-shadow:0 16px 38px -28px rgba(150,42,54,.5);transition:transform .18s,box-shadow .18s;cursor:pointer}
+  .rs-theme:hover{transform:translateY(-4px);box-shadow:0 26px 48px -28px rgba(150,42,54,.55)}
+  .rs-theme .fl{width:40px;height:40px;margin-bottom:8px}
+  .rs-theme h4{font-family:var(--serif-display);font-weight:600;font-size:21px;color:var(--rs-rose-deep);line-height:1.1}
+  .rs-theme p{font-size:12.5px;color:var(--rs-ink-soft);margin-top:3px}
+  .rs-theme .ref{font-size:11px;color:var(--rs-rose);font-weight:600;margin-top:8px}
+  .rs-women{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  .rs-w{background:rgba(255,255,255,.6);border:1px solid var(--rs-line);border-radius:14px;padding:13px 14px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:.16s}
+  .rs-w:hover{background:#fff;border-color:var(--rs-rose-lt)}
+  .rs-w .bud{width:26px;height:26px;flex:none}
+  .rs-w b{font-family:var(--serif-display);font-size:19px;color:var(--rs-rose-deep);font-weight:600;line-height:1}
+  .rs-w span{display:block;font-size:11px;color:var(--rs-ink-soft)}
+  .rs-sala{position:relative;z-index:1;margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(150deg,#fff4ee,var(--rs-panel));border:1px solid var(--rs-panel-edge);border-radius:18px;padding:18px 22px;box-shadow:0 16px 38px -28px rgba(150,42,54,.5)}
+  .rs-sala .rs-sala-ico{flex:none;color:var(--rs-rose)}
+  .rs-sala-txt{flex:1;min-width:200px}
+  .rs-sala-txt b{font-family:var(--serif-display);font-size:20px;color:var(--rs-rose-deep);font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.2}
+  .rs-sala-txt span{display:block;font-size:13px;color:var(--rs-ink-soft);margin-top:3px}
+  .rs-sala-btn{font-family:var(--serif-titulo);font-size:14px;letter-spacing:.03em;color:#fff6f2;background:linear-gradient(180deg,var(--rs-rose),var(--rs-rose-deep));border:none;border-radius:24px;padding:11px 22px;cursor:pointer;white-space:nowrap;box-shadow:0 14px 30px -14px rgba(150,42,54,.6);text-decoration:none;display:inline-block}
+  .rs-sala-btn:hover{transform:translateY(-2px)}
+  .rs-tag-premium{display:inline-flex;align-items:center;gap:4px;font-family:var(--serif-titulo);font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#3a2c10;background:var(--dourado-foil);background-size:200% 100%;border-radius:99px;padding:2px 8px;box-shadow:0 1px 4px rgba(122,94,40,.4)}
+  .rs-tag-premium svg{width:12px;height:12px}
+  @media(max-width:520px){.rs-themes{grid-template-columns:1fr 1fr}.rs-women{grid-template-columns:1fr 1fr}}
+  /* ===== Entre Elas — UNIVERSO PRÓPRIO: feed de estudo dentro do painel (aditivo) ===== */
+  #elasChat{display:none;max-width:720px;margin:26px auto 0;position:relative;z-index:1}
+  #gmEntreElas.studying #elasChat{display:block}
+  #gmEntreElas.studying .rs-devo,#gmEntreElas.studying .rs-sec,#gmEntreElas.studying .rs-sala{display:none}
+  .rs-studybar{display:none;max-width:720px;margin:22px auto 0;gap:10px;justify-content:center;flex-wrap:wrap}
+  #gmEntreElas.studying .rs-studybar{display:flex}
+  .rs-back-btn{font-family:var(--serif-titulo);font-size:13px;letter-spacing:.03em;color:#fff6f2;background:linear-gradient(180deg,var(--rs-rose),var(--rs-rose-deep));border:none;border-radius:22px;padding:9px 20px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(150,42,54,.6)}
+  .rs-back-btn:hover{transform:translateY(-2px)}
+  .rs-back-btn.ghost{background:transparent;color:var(--rs-rose);border:1px solid var(--rs-panel-edge);box-shadow:none}
+  .rs-back-btn.ghost:hover{background:var(--rs-panel)}
+  .elas-msg{margin:18px 0 0}
+  .elas-user{display:flex;justify-content:flex-end}
+  .elas-ubub{background:linear-gradient(180deg,var(--rs-rose),var(--rs-rose-deep));color:#fff6f2;font-family:var(--serif-corpo);font-size:14.5px;line-height:1.5;padding:11px 16px;border-radius:16px 16px 4px 16px;max-width:80%;box-shadow:0 12px 26px -16px rgba(150,42,54,.6)}
+  .elas-bubble{background:linear-gradient(180deg,var(--rs-panel),#fdefe9);border:1px solid var(--rs-panel-edge);border-radius:6px 20px 20px 20px;padding:clamp(20px,3.5vw,30px);box-shadow:0 18px 42px -28px rgba(150,42,54,.5);color:var(--rs-ink);font-family:var(--serif-corpo);font-size:15.5px;line-height:1.72}
+  .elas-bubble>*:first-child{margin-top:0}
+  .elas-bubble h3{font-family:var(--serif-display);font-weight:600;font-size:23px;color:var(--rs-rose-deep);line-height:1.16;margin:22px 0 8px;display:flex;align-items:baseline;gap:10px}
+  .elas-bubble h3 .med{flex:none;width:30px;height:30px;display:inline-grid;place-items:center;font-family:var(--serif-display);font-size:15px;color:#fff;background:radial-gradient(circle at 36% 30%,var(--rs-rose-lt),var(--rs-rose) 70%,var(--rs-rose-deep));border-radius:50%;box-shadow:0 6px 16px -8px rgba(150,42,54,.6)}
+  .elas-bubble p{margin:10px 0}
+  .elas-bubble strong{color:var(--rs-rose-deep);font-weight:600}
+  .elas-bubble em{color:var(--rs-ink-soft)}
+  .elas-bubble code{font-family:'Spectral',serif;background:rgba(168,37,60,.08);color:var(--rs-rose-deep);border-radius:5px;padding:1px 6px;font-size:.92em}
+  .elas-bubble blockquote{margin:14px 0;padding:10px 18px;border-left:3px solid var(--rs-rose-lt);background:rgba(207,124,134,.1);border-radius:0 12px 12px 0;font-family:var(--serif-display);font-style:italic;font-size:17px;color:var(--rs-rose-deep);line-height:1.5}
+  .elas-bubble hr.md-hr{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--rs-rose-lt),transparent);margin:22px 0}
+  .elas-bubble ul,.elas-bubble ol{margin:10px 0;padding-left:24px}
+  .elas-bubble li{margin:5px 0}
+  .elas-bubble .apl{background:rgba(138,161,122,.12);border:1px solid rgba(138,161,122,.4);border-radius:12px;padding:12px 16px;margin:16px 0}
+  .elas-bubble .apl strong{color:#5c7048}
+  .elas-bubble .synth{background:linear-gradient(180deg,#fff7f2,var(--rs-panel));border:1px solid var(--rs-panel-edge);border-radius:12px;padding:14px 18px;margin:18px 0 0;box-shadow:0 12px 28px -22px rgba(150,42,54,.5)}
+  .elas-bubble .md-tbl{width:100%;table-layout:fixed;border-collapse:collapse;margin:14px 0;font-size:14px}
+  .elas-bubble .md-tbl th{background:rgba(168,37,60,.1);color:var(--rs-rose-deep);font-family:var(--serif-titulo);text-align:left;padding:8px 12px;border:1px solid var(--rs-panel-edge);overflow-wrap:anywhere;word-break:break-word}
+  .elas-bubble .md-tbl td{padding:8px 12px;border:1px solid var(--rs-line);overflow-wrap:anywhere;word-break:break-word}
+  .elas-typing{display:flex;gap:5px;padding:6px 0}
+  .elas-typing span{width:8px;height:8px;border-radius:50%;background:var(--rs-rose-lt);animation:elasBlink 1.2s infinite ease-in-out}
+  .elas-typing span:nth-child(2){animation-delay:.2s}
+  .elas-typing span:nth-child(3){animation-delay:.4s}
+  @keyframes elasBlink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* ===== Ajustes do app próprio (mostruário) ===== */
+.rs-devo-btn.ghost{background:transparent;color:var(--rs-rose);border:1px solid var(--rs-panel-edge);box-shadow:none;margin-left:8px}
+.rs-devo-btn.ghost:hover{background:#fff;transform:translateY(-2px)}
+.elas-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);z-index:300;opacity:0;transition:.35s;
+  background:linear-gradient(180deg,#a8253c,#8a1a2c);color:#fff6f2;font-family:'EB Garamond',Georgia,serif;font-size:14.5px;
+  padding:11px 22px;border-radius:24px;box-shadow:0 16px 36px -14px rgba(150,42,54,.7);max-width:86vw;text-align:center}
+.elas-toast.on{opacity:1;transform:translate(-50%,0)}
+.elas-demo-tag{position:fixed;top:14px;right:16px;z-index:200;font-family:'EB Garamond',Georgia,serif;font-size:10px;
+  letter-spacing:.18em;text-transform:uppercase;color:#7c5f28;background:linear-gradient(105deg,#e8d093,#c9a85c);
+  border-radius:99px;padding:5px 13px 4px;box-shadow:0 2px 8px rgba(122,94,40,.35)}
+/* ===== Devocional completo (tela própria) ===== */
+#elasDevoView{position:fixed;inset:0;z-index:250;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:radial-gradient(1200px 600px at 80% -10%,rgba(189,154,82,.14),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(110,39,48,.10),transparent 55%),#f6ece4}
+#elasDevoView.open{display:block;animation:fade .3s ease}
+#elasDevoView .rs-wrap{max-width:680px;margin:0 auto}
+.devo-full{color:#4b3a42;font-family:'Spectral',Georgia,serif}
+.devo-full .dv-kicker{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#a8253c;font-weight:600}
+.devo-full .dv-data{text-align:center;font-size:12px;color:#b39aa4;margin-top:5px}
+.devo-full h2{font-family:'EB Garamond',Georgia,serif;font-weight:600;font-size:clamp(30px,5vw,42px);color:#8a1a2c;text-align:center;line-height:1.08;margin:14px 0 6px}
+.devo-full .dv-verse{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:clamp(19px,2.6vw,23px);color:#a8253c;text-align:center;max-width:520px;margin:18px auto 0;line-height:1.42}
+.devo-full .dv-ref{display:block;font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#b39aa4;margin-top:8px;text-align:center}
+.devo-full .dv-p{font-size:15.5px;line-height:1.75;margin:16px 0;color:#5c4750}
+.devo-full .dv-bloco{background:linear-gradient(160deg,#fff7f2,#fffbf8);border:1px solid #efd6cf;border-radius:16px;padding:18px 22px;margin:22px 0 0;box-shadow:0 14px 34px -26px rgba(150,42,54,.5)}
+.devo-full .dv-bloco b{font-family:'EB Garamond',Georgia,serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#a8253c;display:block;margin-bottom:8px}
+.devo-full .dv-oracao{font-style:italic;font-size:14.5px;line-height:1.68;color:#6d5560}
+.devo-full .dv-frase{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:20px;color:#8a1a2c;text-align:center;margin:26px auto 0;max-width:460px;line-height:1.4}
+.devo-share{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.devo-share .rs-devo-btn{margin:0}
+.devo-btn-zap{background:linear-gradient(180deg,#2ea34a,#1f7a35) !important}
+.devo-nota{text-align:center;font-size:11.5px;color:#b39aa4;font-style:italic;margin-top:20px}
+</style>
+</head>
+<body>
+<span class="elas-demo-tag">Mostruário</span>
+<div id="gmEntreElas" class="open" aria-hidden="false">
+  <div class="rs-page">
+    <div class="rs-wrap">
+      <header class="rs-hero">
+        <svg class="rs-emblem" viewBox="0 0 104 104" aria-hidden="true">
+          <g transform="translate(52,50)" stroke="#7d1a2b" stroke-width="1.4" stroke-linejoin="round">
+            <polygon points="-28,-10 -17,-24 17,-24 28,-10 0,30" fill="#c0304a"/>
+            <polygon points="-17,-24 17,-24 28,-10 -28,-10" fill="#d94a63" stroke-width="0.8"/>
+            <polygon points="-28,-10 -17,-24 0,-10" fill="#e86b81" stroke-width="0.8"/>
+            <polygon points="28,-10 17,-24 0,-10" fill="#e86b81" stroke-width="0.8"/>
+            <polygon points="-28,-10 0,-10 0,30" fill="#a8253c" stroke-width="0.8"/>
+            <polygon points="28,-10 0,-10 0,30" fill="#b12a42" stroke-width="0.8"/>
+            <circle cx="-9" cy="-16" r="2.2" fill="#ffe0e6" stroke="none" opacity="0.9"/>
+          </g>
+        </svg>
+        <div class="rs-badge">Aplicativo próprio · Demonstração</div>
+        <div class="rs-kicker">Entre Elas</div>
+        <h2>Mulher Virtuosa</h2>
+        <div class="rs-by">Um tesouro para a sua alma</div>
+        <p class="rs-verse">"Mulher virtuosa, quem a achará? O seu valor muito excede o de rubis."<span>Provérbios 31:10</span></p>
+      </header>
+
+      <div class="rs-rule"><svg viewBox="0 0 26 18"><path d="M13 2c3 3 3 8 0 11-3-3-3-8 0-11z" fill="#cf7c86"/><path d="M13 13c4-1 8 1 10 4-4 1-8-1-10-4zM13 13c-4-1-8 1-10 4 4 1 8-1 10-4z" fill="#eab4ac"/></svg></div>
+
+      <div class="rs-composer">
+        <div class="rs-cbox">
+          <input class="rs-cinput" type="text" placeholder="Sobre o que você quer estudar hoje?  (ex.: a fé de Ana)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.closest('.rs-cbox').querySelector('.send').click();}">
+          <button type="button" class="send" title="Estudar" onclick="var q=this.closest('.rs-cbox').querySelector('.rs-cinput');if(q&&q.value.trim()){var t=q.value.trim();q.value='';window.elasSend(t);}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 2.6L12.6 20z"/><path d="M21 3L10 13.1"/></svg></button>
+        </div>
+      </div>
+
+      <div class="rs-studybar">
+        <button type="button" class="rs-back-btn" onclick="window.elasNovo()">Novo estudo</button>
+      </div>
+
+      <div id="elasChat"></div>
+
+      <section class="rs-devo">
+        <span class="rs-devo-tag"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4c-3 3-3 8 0 11 3-3 3-8 0-11z" fill="#f5d3ca" stroke="#a8253c" stroke-width="1.3"/><path d="M12 15v5" stroke="#8aa17a" stroke-width="1.3"/></svg>Devocional diária <span id="devoData" style="text-transform:none;letter-spacing:.04em;color:#b39aa4;font-weight:400"></span></span>
+        <p class="rs-devo-verse" id="devoVerse"></p>
+        <p class="rs-devo-text" id="devoResumo"></p>
+        <button type="button" class="rs-devo-btn" onclick="elasAbrirDevo()">Ler o devocional completo</button>
+        <button type="button" class="rs-devo-btn ghost" onclick="elasZapDevo()">Enviar para uma amiga</button>
+      </section>
+
+      <section class="rs-sec">
+        <h3>Temas para o seu coração</h3>
+        <p class="rs-sub">Estudos pensados para a caminhada da mulher cristã. Toque para preparar o estudo.</p>
+        <div class="rs-themes">
+          <div class="rs-theme" onclick="window.elasSend('A mulher virtuosa de Provérbios 31')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><circle cx="20" cy="16" r="6" fill="#f5d3ca"/><path d="M20 22v10M14 27c-3 0-5-2-6-5 4-1 6 1 6 5zM26 27c3 0 5-2 6-5-4-1-6 1-6 5z" stroke="#8aa17a"/></g></svg><h4>Mulher Virtuosa</h4><p>Força, sabedoria e graça.</p><div class="ref">Provérbios 31</div></div>
+          <div class="rs-theme" onclick="window.elasSend('Identidade em Cristo (Efésios 1)')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><path d="M20 8c-5 5-5 12 0 17 5-5 5-12 0-17z" fill="#f5d3ca"/><path d="M20 25v8" stroke="#8aa17a"/></g></svg><h4>Identidade em Cristo</h4><p>Quem você é aos olhos de Deus.</p><div class="ref">Efésios 1</div></div>
+          <div class="rs-theme" onclick="window.elasSend('Fé sobre a ansiedade (Filipenses 4)')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><circle cx="20" cy="15" r="3" fill="#eab4ac"/><circle cx="14" cy="19" r="3" fill="#f5d3ca"/><circle cx="26" cy="19" r="3" fill="#f5d3ca"/><circle cx="20" cy="23" r="3" fill="#eab4ac"/><path d="M20 26v7" stroke="#8aa17a"/></g></svg><h4>Fé sobre a ansiedade</h4><p>Paz que excede o entendimento.</p><div class="ref">Filipenses 4</div></div>
+          <div class="rs-theme" onclick="window.elasSend('Oração que sustenta (1 Samuel 1)')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><path d="M20 9c-4 4-4 10 0 14 4-4 4-10 0-14z" fill="#f5d3ca"/><path d="M20 23v9M15 28h10" stroke="#8aa17a"/></g></svg><h4>Oração que sustenta</h4><p>Uma vida de intimidade com Deus.</p><div class="ref">1 Samuel 1</div></div>
+          <div class="rs-theme" onclick="window.elasSend('Maternidade e lar (Provérbios 14)')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><circle cx="20" cy="16" r="6" fill="#f5d3ca"/><circle cx="20" cy="16" r="2" fill="#c9a85c" stroke="none"/><path d="M20 22v10" stroke="#8aa17a"/></g></svg><h4>Maternidade e lar</h4><p>Edificar a casa com sabedoria.</p><div class="ref">Provérbios 14</div></div>
+          <div class="rs-theme" onclick="window.elasSend('Perdão e cura (Salmos 147)')"><svg class="fl" viewBox="0 0 40 40"><g fill="none" stroke="#a8253c" stroke-width="1.5"><path d="M14 18c0-4 3-7 6-7s6 3 6 7c0 5-6 10-6 10s-6-5-6-10z" fill="#f5d3ca"/></g></svg><h4>Perdão e cura</h4><p>Restaurar o coração ferido.</p><div class="ref">Salmos 147</div></div>
+        </div>
+      </section>
+
+      <section class="rs-sec">
+        <h3>Mulheres da Bíblia</h3>
+        <p class="rs-sub">Histórias que inspiram fé, coragem e propósito.</p>
+        <div class="rs-women">
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Rute')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#f5d3ca" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Rute</b><span>Lealdade</span></div></div>
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Ester')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#eab4ac" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Ester</b><span>Coragem</span></div></div>
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Ana, mãe de Samuel')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#f5d3ca" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Ana</b><span>Oração</span></div></div>
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Débora')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#eab4ac" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Débora</b><span>Liderança</span></div></div>
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Maria, mãe de Jesus')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#f5d3ca" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Maria</b><span>Entrega</span></div></div>
+          <div class="rs-w" onclick="window.elasSend('Estudo sobre Abigail')"><svg class="bud" viewBox="0 0 26 26"><circle cx="13" cy="11" r="5" fill="#eab4ac" stroke="#a8253c"/><path d="M13 16v7" stroke="#8aa17a"/></svg><div><b>Abigail</b><span>Sabedoria</span></div></div>
+        </div>
+      </section>
+
+      <div class="rs-sala">
+        <div class="rs-sala-ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4L2 9l10 5 10-5z"/><path d="M6 11.2V16c0 1.4 2.7 2.8 6 2.8s6-1.4 6-2.8v-4.8"/><path d="M22 9v5"/></svg></div>
+        <div class="rs-sala-txt">
+          <b>Ensinar na Sala <span class="rs-tag-premium"><svg viewBox="0 0 24 24" fill="none" stroke="#3a2c10" stroke-width="1.6"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg> Premium</span></b>
+          <span>Dê o estudo ao vivo para as mulheres da sua igreja &mdash; elas acompanham pelo celular, sem instalar nada.</span>
+        </div>
+        <a class="rs-sala-btn" href="#sala" onclick="return elasEmBreve()">Abrir uma sala</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="elasDevoView" aria-hidden="true">
+  <button class="rs-close" type="button" title="Voltar" onclick="elasFecharDevo()">&times;</button>
+  <div class="rs-page"><div class="rs-wrap" id="devoWrap"></div></div>
+</div>
+<script>
+/* ===== Entre Elas — devocionais da semana (compartilhado entre index.html e devocional.html) =====
+   No app final, o devocional é gerado diariamente pela IA com a voz do Entre Elas;
+   aqui, um por dia da semana para a demonstração. */
+var DEVOS=[
+ {titulo:"Aquieta, alma minha", ref:"Salmos 46:10",
+  verso:"Aquietai-vos e sabei que eu sou Deus.",
+  reflexao:[
+   "Há descanso em confiar. Quando o coração se aquieta diante do Senhor, o medo perde a voz e a alma encontra abrigo. Não é o silêncio de quem desistiu — é o silêncio de quem sabe em quem confiou.",
+   "Hoje é dia de parar de correr por dentro. Deus não pede que você resolva tudo antes de descansar; ele pede que você descanse justamente para lembrar que quem resolve é ele. Entregue nas mãos dele aquilo que você não consegue controlar — e repare como a alma respira."],
+  oracao:"Senhor, ensina o meu coração a repousar em ti. Quando eu não puder controlar o amanhã, que eu me lembre de que tu cuidas de mim com fidelidade e ternura. Amém.",
+  pergunta:"O que você precisa soltar hoje para conseguir se aquietar diante de Deus?",
+  frase:"Eu me aquieto, porque sei quem é o meu Deus."},
+
+ {titulo:"Novas a cada manhã", ref:"Lamentações 3:22-23",
+  verso:"As misericórdias do Senhor são a causa de não sermos consumidos; renovam-se a cada manhã. Grande é a tua fidelidade.",
+  reflexao:[
+   "A semana começa e, com ela, a lista: casa, trabalho, gente que depende de você. Antes de olhar para a lista, olhe para isto: a misericórdia de Deus acordou antes de você. Ela já está nova, inteira, esperando.",
+   "Quem escreveu essas palavras não vivia dias fáceis — Lamentações nasce no meio das ruínas. E foi ali, no cenário mais difícil, que a fé enxergou: a fidelidade de Deus chega antes da nossa força. Você não começa esta semana sozinha."],
+  oracao:"Senhor, obrigada porque as tuas misericórdias são novas hoje. Antes da minha força, chega a tua fidelidade. Caminha comigo nesta semana. Amém.",
+  pergunta:"Qual misericórdia de Deus você já consegue enxergar nesta manhã?",
+  frase:"A fidelidade de Deus chega antes do meu cansaço."},
+
+ {titulo:"Confia de todo o coração", ref:"Provérbios 3:5-6",
+  verso:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",
+  reflexao:[
+   "Tem decisão que a gente revira de todos os lados e o entendimento não alcança. Este provérbio não manda desligar a cabeça — manda apoiar o peso da vida no lugar certo. “Estribar-se” é isso: onde você se apoia quando cansa.",
+   "Reconhecer a Deus “em todos os caminhos” é chamá-lo para as decisões pequenas também: a conversa difícil, a escolha da semana, o sim e o não de cada dia. Vereda endireitada não é vida sem curva — é caminho com companhia certa."],
+  oracao:"Senhor, eu te entrego as decisões que estão na minha mesa. Não quero me apoiar só no que eu entendo; quero me apoiar em ti. Endireita as minhas veredas. Amém.",
+  pergunta:"Que decisão você tem carregado sozinha que precisa ser entregue hoje?",
+  frase:"Eu me apoio no Senhor, não só no que eu entendo."},
+
+ {titulo:"Não temas — eu sou contigo", ref:"Isaías 41:10",
+  verso:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.",
+  reflexao:[
+   "Repare que Deus não diz “não temas, porque nada vai acontecer”. Ele diz: “não temas, porque eu sou contigo”. A coragem da mulher cristã não vem de garantias — vem de companhia.",
+   "Três verbos para guardar no bolso hoje: fortaleço, ajudo, sustento. No meio do dia, quando o medo tentar falar mais alto, responda com eles. A mão que sustenta você não treme."],
+  oracao:"Senhor, quando o medo chegar hoje, lembra-me: tu és comigo. Fortalece, ajuda e sustenta esta tua filha. Amém.",
+  pergunta:"Em qual situação o medo tem falado mais alto que a promessa de Deus?",
+  frase:"Não temo: o meu Deus é comigo."},
+
+ {titulo:"Vem descansar", ref:"Mateus 11:28",
+  verso:"Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.",
+  reflexao:[
+   "Jesus não disse “vinde a mim quando estiverem resolvidas”. O convite é para as cansadas e sobrecarregadas — exatamente como a gente chega na quinta-feira, com a semana pesando nos ombros.",
+   "Alívio, aqui, não é fugir das responsabilidades: é trocar de jugo. Com Jesus, o mesmo dia pesa diferente, porque você não o carrega sozinha. Antes de terminar as tarefas de hoje, aceite o convite: vá a ele primeiro."],
+  oracao:"Jesus, eu venho do jeito que estou: cansada. Recebe o meu peso e me dá o teu descanso. Ensina-me a caminhar contigo, no teu ritmo. Amém.",
+  pergunta:"O que significaria, hoje, “ir a Jesus” antes de terminar a sua lista?",
+  frase:"Eu não carrego o meu dia sozinha."},
+
+ {titulo:"O meu pastor", ref:"Salmos 23:1",
+  verso:"O Senhor é o meu pastor; nada me faltará.",
+  reflexao:[
+   "“Nada me faltará” não é promessa de vida sem falta — é confiança de que, com o Pastor, o essencial nunca falta: direção, sustento, companhia no vale, mesa preparada.",
+   "Davi escreveu isso conhecendo os dois lados: os pastos verdes e o vale da sombra. Em ambos, o mesmo Pastor. Sexta-feira é um bom dia para olhar para trás e nomear onde ele guiou você nesta semana — e agradecer."],
+  oracao:"Senhor, tu és o meu pastor. Obrigada por cada pasto verde e por cada vale em que não me deixaste só. Eu confio o meu caminho a ti. Amém.",
+  pergunta:"Olhando a semana, onde você percebe que o Pastor esteve guiando você?",
+  frase:"O Senhor é o meu pastor — e isso me basta."},
+
+ {titulo:"Obra em andamento", ref:"Filipenses 1:6",
+  verso:"Aquele que começou a boa obra em vós há de completá-la até ao dia de Cristo Jesus.",
+  reflexao:[
+   "Talvez a semana não tenha terminado como você planejou. Tem coisa pela metade, oração ainda sem resposta, mudança que não veio. Respira: em você há uma obra em andamento — e o construtor não abandona obra.",
+   "O que Deus começou na sua vida, ele mesmo se comprometeu a completar. Sábado é dia de descansar também disso: da cobrança de já estar pronta. Você está sendo formada, com paciência e amor, pelas mãos que nunca desistem."],
+  oracao:"Senhor, obrigada porque tu não desistes da obra que começaste em mim. Onde eu me cobro, tu me formas. Completa em mim o que só tu podes completar. Amém.",
+  pergunta:"Em que área você precisa trocar a cobrança pela confiança de que Deus está agindo?",
+  frase:"Eu sou obra em andamento nas mãos de quem não desiste."}
+];
+
+function devoIndice(param){
+  var i=NaN;
+  if(param!==null&&param!==undefined&&param!=="") i=parseInt(param,10);
+  if(!(i>=0&&i<=6)) i=(new Date()).getDay();
+  return i;
+}
+function devoDataLonga(){
+  try{ var s=(new Date()).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}); return s.charAt(0).toUpperCase()+s.slice(1); }
+  catch(e){ return ""; }
+}
+function devoTextoZap(d,link){
+  var t="“"+d.verso+"” ("+d.ref+")\n\n"+d.titulo+" — o devocional de hoje no Entre Elas.\n\n"+d.reflexao[0];
+  t+="\n\nUm tesouro para a sua alma.";
+  if(link) t+="\n"+link;
+  return t;
+}
+/* Card 1080x1350 para stories/status — desenhado na hora, sem servidor */
+function devoCardPng(d){
+  var c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  var g=c.getContext("2d");
+  var grad=g.createLinearGradient(0,0,0,1350);
+  grad.addColorStop(0,"#8a1a2c"); grad.addColorStop(.55,"#a8253c"); grad.addColorStop(1,"#5e131f");
+  g.fillStyle=grad; g.fillRect(0,0,1080,1350);
+  g.strokeStyle="#c9a85c"; g.lineWidth=5; g.strokeRect(52,52,976,1246);
+  g.strokeStyle="rgba(232,208,147,.4)"; g.lineWidth=2; g.strokeRect(70,70,940,1210);
+  /* gema */
+  g.save(); g.translate(540,210);
+  g.beginPath(); g.moveTo(-64,-18); g.lineTo(-38,-52); g.lineTo(38,-52); g.lineTo(64,-18); g.lineTo(0,66); g.closePath();
+  g.fillStyle="#d94a63"; g.fill(); g.strokeStyle="#e8d093"; g.lineWidth=3; g.stroke();
+  g.beginPath(); g.moveTo(-64,-18); g.lineTo(64,-18); g.strokeStyle="rgba(232,208,147,.7)"; g.lineWidth=2; g.stroke();
+  g.beginPath(); g.moveTo(0,-18); g.lineTo(0,66); g.stroke();
+  g.restore();
+  g.textAlign="center";
+  g.fillStyle="#e8d093"; g.font="600 27px Georgia";
+  g.fillText("E N T R E   E L A S   ·   D E V O C I O N A L",540,352);
+  function wrap(texto,maxW,fonte){
+    g.font=fonte; var palavras=texto.split(" "),linhas=[],lin="";
+    for(var i=0;i<palavras.length;i++){
+      var t=lin?lin+" "+palavras[i]:palavras[i];
+      if(g.measureText(t).width>maxW&&lin){ linhas.push(lin); lin=palavras[i]; } else lin=t;
+    }
+    if(lin) linhas.push(lin); return linhas;
+  }
+  var fonteVerso="italic 600 52px Georgia";
+  var linhas=wrap("“"+d.verso+"”",860,fonteVerso);
+  if(linhas.length>7){ fonteVerso="italic 600 44px Georgia"; linhas=wrap("“"+d.verso+"”",880,fonteVerso); }
+  var lh=(fonteVerso.indexOf("44px")>=0)?60:70;
+  var y0=Math.max(470,700-Math.round(linhas.length*lh/2));
+  g.fillStyle="#fff6f2"; g.font=fonteVerso;
+  for(var i=0;i<linhas.length;i++){ g.fillText(linhas[i],540,y0+i*lh); }
+  var yRef=y0+linhas.length*lh+26;
+  g.fillStyle="#e8d093"; g.font="600 30px Georgia"; g.fillText(d.ref.toUpperCase(),540,yRef);
+  /* divisor */
+  g.strokeStyle="rgba(232,208,147,.55)"; g.lineWidth=2;
+  g.beginPath(); g.moveTo(390,yRef+52); g.lineTo(690,yRef+52); g.stroke();
+  g.fillStyle="#f3c9cf"; g.font="italic 34px Georgia";
+  var lf=wrap(d.frase,820,"italic 34px Georgia");
+  for(var j=0;j<lf.length;j++){ g.fillText(lf[j],540,yRef+118+j*46); }
+  g.fillStyle="#e8d093"; g.font="600 26px Georgia";
+  g.fillText("Um tesouro para a sua alma",540,1222);
+  return c.toDataURL("image/png");
+}
+function devoBaixarCard(d){
+  var a=document.createElement("a");
+  a.download="devocional-entre-elas.png";
+  a.href=devoCardPng(d);
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+</script>
+<script>
+/* ===== Entre Elas — app próprio (mostruário) =====
+   Renderizador de Markdown leve + estudos de demonstração na "voz feminina"
+   (ver 03_Voz_Feminina_Prompt.md). No app final, o elasSend chama o backend
+   com mode:"elas" e streaming SSE — a interface já está pronta para isso. */
+(function(){
+"use strict";
+function el(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+/* ---------- Markdown leve (substitui o md.js do Gamaliel) ---------- */
+window.md=function(src){
+  var lines=String(src||"").split(/\r?\n/), out=[], para=[], list=null, quote=[];
+  function inline(s){
+    s=esc(s);
+    s=s.replace(/`([^`]+)`/g,"<code>$1</code>");
+    s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+    s=s.replace(/\*([^*]+)\*/g,"<em>$1</em>");
+    return s;
+  }
+  function fPara(){ if(para.length){ out.push("<p>"+inline(para.join(" "))+"</p>"); para=[]; } }
+  function fList(){ if(list){ out.push("<"+list.tag+">"+list.items.map(function(i){return "<li>"+inline(i)+"</li>";}).join("")+"</"+list.tag+">"); list=null; } }
+  function fQuote(){ if(quote.length){ out.push("<blockquote>"+inline(quote.join(" "))+"</blockquote>"); quote=[]; } }
+  function fAll(){ fPara(); fList(); fQuote(); }
+  for(var i=0;i<lines.length;i++){
+    var L=lines[i], m;
+    if(!L.trim()){ fAll(); continue; }
+    if(m=L.match(/^###\s+(.*)/)){ fAll(); out.push("<h4>"+inline(m[1])+"</h4>"); continue; }
+    if(m=L.match(/^##\s+(.*)/)){ fAll(); out.push("<h3>"+inline(m[1])+"</h3>"); continue; }
+    if(/^(---+|\*\*\*+)\s*$/.test(L)){ fAll(); out.push('<hr class="md-hr">'); continue; }
+    if(m=L.match(/^>\s?(.*)/)){ fPara(); fList(); quote.push(m[1]); continue; }
+    if(m=L.match(/^[-•]\s+(.*)/)){ fPara(); fQuote(); if(!list||list.tag!=="ul"){fList(); list={tag:"ul",items:[]};} list.items.push(m[1]); continue; }
+    if(m=L.match(/^\d+[.)]\s+(.*)/)){ fPara(); fQuote(); if(!list||list.tag!=="ol"){fList(); list={tag:"ol",items:[]};} list.items.push(m[1]); continue; }
+    fList(); fQuote(); para.push(L.trim());
+  }
+  fAll();
+  return out.join("\n");
+};
+
+/* ---------- Estudos de demonstração (voz "irmã pra irmã") ---------- */
+function estudoMd(e,notaExtra){
+  var s="## "+e.titulo+"\n*"+e.ref+"*\n\n";
+  s+="## O coração do texto\n"+e.coracao+"\n\n";
+  s+="## O que aconteceu ali\n"+e.historia+"\n\n";
+  s+="## Para a sua vida\n";
+  for(var i=0;i<e.vida.length;i++){ s+="- **"+e.vida[i][0]+"** — "+e.vida[i][1]+"\n"; }
+  s+="\n## Uma oração\n> "+e.oracao+"\n\n";
+  s+="## Para levar no dia\n**“"+e.frase+"”**\n\n";
+  if(e.pergunta) s+="*Para refletir: "+e.pergunta+"*\n\n";
+  s+="---\n*"+(notaExtra||"Estudo de demonstração — no app completo, cada estudo é preparado na hora pela IA, com a voz do Entre Elas.")+"*";
+  return s;
+}
+
+var ESTUDOS=[
+ {re:/virtuosa|prov[eé]rbios\s*31/i, e:{
+  titulo:"A mulher que vale mais que rubis", ref:"Provérbios 31",
+  coracao:"Provérbios 31 não é uma lista de cobranças — é um elogio. É Deus dizendo que a força e a doçura de uma mulher que o teme valem mais do que qualquer joia.",
+  historia:"O capítulo guarda o conselho que uma mãe deu ao seu filho, o rei Lemuel. Ela descreve uma mulher de verdade: que trabalha, cuida da casa, empreende, estende a mão ao pobre e ainda “sorri do futuro”. E o segredo dela aparece bem no fim: “a mulher que teme ao Senhor, essa será louvada” (v. 30). Não é sobre dar conta de tudo — é sobre viver tudo com Deus.",
+  vida:[
+   ["Você não precisa dar conta de tudo hoje","o retrato do capítulo é de uma vida inteira, não de um único dia. Escolha uma coisa para fazer com amor hoje, e entregue o resto a Deus."],
+   ["Beleza passa, temor do Senhor fica","invista alguns minutos por dia no que ninguém vê: a sua vida secreta com Deus. É dali que vem a força."],
+   ["Sorrir do futuro se aprende","anote uma preocupação que tem tirado a sua paz e ore sobre ela antes de dormir. Confiança também se treina."]],
+  oracao:"Senhor, obrigada porque o meu valor não está no quanto eu produzo, mas em ti. Ensina-me a te temer e a sorrir do futuro, porque tu cuidas de mim. Amém.",
+  frase:"O meu valor excede o de rubis, porque quem me define é o meu Deus.",
+  pergunta:"Qual área da sua vida você mais precisa entregar ao cuidado de Deus hoje?"}},
+
+ {re:/identidade|ef[eé]sios/i, e:{
+  titulo:"Quem você é aos olhos de Deus", ref:"Efésios 1",
+  coracao:"Antes de você fazer qualquer coisa, Deus já tinha dito quem você é: escolhida, amada, filha, perdoada. Identidade, em Cristo, não se conquista — se recebe.",
+  historia:"Paulo escreve esta carta para a igreja de Éfeso e abre com uma lista de presentes: fomos escolhidos “antes da fundação do mundo” (v. 4), adotados como filhos (v. 5), perdoados (v. 7) e selados com o Espírito Santo (v. 13). Repare: tudo no passado ou no presente — nada disso depende do seu desempenho de amanhã.",
+  vida:[
+   ["Troque o espelho","quando a autocrítica apertar, responda com o que Deus diz: “eu sou escolhida, sou amada, sou dele”. A voz mais alta na sua mente precisa ser a dele."],
+   ["Filha, não funcionária","você não ora para ser aceita — você ora porque já é. Chegue a Deus como filha chega em casa."],
+   ["Selada","o Espírito em você é a garantia de que Deus não desiste no meio do caminho. Os seus recomeços têm fiador."]],
+  oracao:"Pai, quando eu me olhar com dureza, lembra-me de como tu me olhas: escolhida, amada, tua. Que a tua voz seja a mais forte dentro de mim. Amém.",
+  frase:"Eu não sou o que dizem de mim — sou o que Deus diz de mim.",
+  pergunta:"Que rótulo antigo você precisa devolver hoje, agora que sabe o que Deus diz de você?"}},
+
+ {re:/ansied|filipenses/i, e:{
+  titulo:"Fé sobre a ansiedade", ref:"Filipenses 4",
+  coracao:"“Não andeis ansiosos” não é bronca — é convite. Paulo mostra o caminho de trocar o peso pela paz: oração com gratidão, e a paz de Deus montando guarda no coração.",
+  historia:"Paulo escreve preso, sem saber se sairia vivo — e é justamente ele quem mais fala de paz e alegria. A receita dele é concreta: “em tudo, pela oração e súplicas, com ações de graças, sejam os vossos pedidos conhecidos diante de Deus; e a paz de Deus... guardará os vossos corações” (v. 6-7). A paz não vem de resolver tudo, vem de entregar tudo.",
+  vida:[
+   ["Dê nome ao que pesa","escreva o que está tirando a sua paz. O que tem nome pode ser entregue — “em tudo” inclui isso que você escreveu."],
+   ["Ore antes de rolar o feed","a primeira voz do dia forma o resto dele. Um minuto de entrega antes do celular muda a manhã."],
+   ["Gratidão como âncora","liste três motivos de gratidão por dia. Paulo liga a oração à gratidão de propósito: ela lembra o coração de quem cuida de você."]],
+  oracao:"Senhor, tu sabes o que aperta o meu peito hoje. Eu entrego nas tuas mãos, com gratidão, e recebo a tua paz que excede o meu entendimento. Guarda o meu coração. Amém.",
+  frase:"Eu não preciso carregar o que já entreguei.",
+  pergunta:"O que você vai entregar a Deus hoje pelo nome?"}},
+
+ {re:/\bana\b|ora[cç][aã]o que sustenta|samuel/i, e:{
+  titulo:"A oração que sustenta — a fé de Ana", ref:"1 Samuel 1",
+  coracao:"Ana orava com a alma amargurada — e foi ouvida. A oração não precisa ser bonita; precisa ser verdadeira.",
+  historia:"Ana não podia ter filhos e ainda era humilhada por isso, ano após ano. Um dia, no templo, ela “derramou a sua alma perante o Senhor” — orava tão intensamente que o sacerdote achou que estava bêbada. Mas Deus viu o coração dela, lembrou-se dela, e Samuel nasceu. E Ana, que tanto pediu, ainda teve força para devolver o filho ao Senhor.",
+  vida:[
+   ["Derrame, não decore","Deus não espera oração ensaiada. Fale com ele do jeito que está: cansada, confusa, com lágrimas. Isso é oração."],
+   ["Leve a dor para o lugar certo","Ana levou a humilhação para o altar, não para a briga. Antes de responder a quem feriu você, converse com Deus."],
+   ["Entregue de volta","o que Deus lhe der, devolva a ele: os filhos, o trabalho, os sonhos. O que fica nas mãos dele fica seguro."]],
+  oracao:"Senhor, eu derramo diante de ti o que a minha voz nem consegue dizer. Tu me vês, tu te lembras de mim. Sustenta o meu coração enquanto eu espero. Amém.",
+  frase:"Deus ouve o que a minha alma derrama, mesmo quando a voz não sai.",
+  pergunta:"O que você ainda não derramou diante de Deus por achar que precisava chegar arrumada?"}},
+
+ {re:/maternidade|\blar\b|prov[eé]rbios\s*14/i, e:{
+  titulo:"Edificar a casa com sabedoria", ref:"Provérbios 14",
+  coracao:"“A mulher sábia edifica a sua casa” (v. 1). Edificar é trabalho de todos os dias: palavras, escolhas, pequenos tijolos de amor e paciência.",
+  historia:"Provérbios é sabedoria para a vida como ela é — casa, trabalho, palavras, relações. O capítulo 14 abre com um contraste forte: uma mulher edifica, outra derruba com as próprias mãos. A diferença não está na força, está na sabedoria — e sabedoria, na Bíblia, começa no temor do Senhor e aparece nas coisas pequenas.",
+  vida:[
+   ["Tijolos pequenos","a casa se edifica no café da manhã, na escuta de verdade, no perdão rápido. Hoje, escolha um tijolo e coloque com amor."],
+   ["Palavras constroem ou derrubam","antes de falar na tensão, respire e ore uma frase. A língua sábia é a ferramenta mais forte da casa."],
+   ["Você não edifica sozinha","ore pela sua casa, cômodo por cômodo, nome por nome. Convide Deus para ser o construtor."]],
+  oracao:"Senhor, dá-me sabedoria para edificar a minha casa — nas palavras, na paciência, no amor de cada dia. Que a minha casa tenha a tua paz. Amém.",
+  frase:"Com sabedoria e com Deus, eu edifico a minha casa.",
+  pergunta:"Qual tijolo pequeno você pode colocar hoje na sua casa?"}},
+
+ {re:/perd[aã]o|cura|salmos?\s*147/i, e:{
+  titulo:"Perdão e cura para o coração", ref:"Salmos 147",
+  coracao:"“Ele sara os quebrantados de coração e liga as suas feridas” (v. 3). O mesmo Deus que conta as estrelas e as chama pelo nome cuida do seu coração ferido.",
+  historia:"Este salmo foi cantado por um povo que voltava do exílio — gente reconstruindo muros, casas e vidas. No meio da reconstrução, o salmista lembra: o Deus que governa o universo é o mesmo que se abaixa para tratar ferida por ferida. Poder e ternura, no mesmo Deus.",
+  vida:[
+   ["Ferida tratada, não escondida","ferida escondida infecciona. Traga para Deus (e, se precisar, para alguém de confiança) aquilo que ainda dói."],
+   ["Perdoar é soltar","o perdão liberta primeiro quem perdoa. Se ainda não consegue, comece orando: “Senhor, me dá vontade de perdoar”. É um começo verdadeiro."],
+   ["Um passo por vez","cura é caminho, não interruptor. Comemore cada pequeno passo — Deus comemora com você."]],
+  oracao:"Senhor, tu conheces as feridas que ninguém vê. Trata delas com as tuas mãos. Ensina-me a soltar o que me prende e a caminhar leve contigo. Amém.",
+  frase:"O Deus que conta as estrelas conhece cada ferida minha — e sara.",
+  pergunta:"Que ferida você tem escondido que precisa da mão de Deus esta semana?"}},
+
+ {re:/\brute\b/i, e:{
+  titulo:"Rute — lealdade que Deus honra", ref:"Livro de Rute",
+  coracao:"Rute perdeu tudo — e escolheu ser leal. “Aonde quer que fores, irei eu.” Deus honrou essa lealdade e escreveu o nome dela na história do Messias.",
+  historia:"Viúva, estrangeira e pobre, Rute tinha todos os motivos para voltar atrás. Em vez disso, seguiu com a sogra Noemi para uma terra desconhecida e foi trabalhar colhendo espigas — o trabalho mais simples que havia. Ali Deus a viu, Boaz a acolheu, e Rute se tornou bisavó do rei Davi. Da lealdade no anonimato, Deus fez história.",
+  vida:[
+   ["Lealdade nos dias difíceis","é fácil ficar quando tudo vai bem. O amor que marca a história é o que permanece no vale. Quem precisa da sua permanência hoje?"],
+   ["Trabalho simples, Deus grande","Rute só foi colher espigas; Deus cuidou do resto. Faça com fidelidade o que está nas suas mãos e deixe as portas com ele."],
+   ["Recomeço existe","nenhuma perda encerra a sua história. O capítulo mais bonito de Rute começou depois do luto."]],
+  oracao:"Senhor, dá-me um coração leal como o de Rute — que permanece, que trabalha, que confia. Escreve a tua história nos meus recomeços. Amém.",
+  frase:"A minha fidelidade de hoje é a colheita de amanhã nas mãos de Deus.",
+  pergunta:"Em qual relação Deus está pedindo a sua permanência?"}},
+
+ {re:/\bester\b/i, e:{
+  titulo:"Ester — coragem para um momento como este", ref:"Livro de Ester",
+  coracao:"“E quem sabe se não foi para um momento como este que chegaste a este reino?” Ester descobriu que a posição dela não era sorte — era chamado.",
+  historia:"Órfã, judia, criada pelo primo Mardoqueu, Ester se tornou rainha da Pérsia sem poder revelar quem era. Quando veio o decreto para destruir o seu povo, ela tinha tudo a perder. Jejuou três dias, entrou no palácio sem ser chamada — “se perecer, pereci” — e falou na hora certa. Deus usou a coragem dela para salvar uma nação.",
+  vida:[
+   ["O seu lugar tem propósito","a sua casa, o seu trabalho, a sua rede de amigas: talvez você esteja exatamente ali “para um momento como este”."],
+   ["Coragem começa de joelhos","antes do palácio, o jejum. Decisão grande se toma primeiro diante de Deus, depois diante das pessoas."],
+   ["Fale na hora certa","Ester esperou, preparou, e falou. Coragem não é impulso — é obediência com sabedoria."]],
+  oracao:"Senhor, dá-me a coragem de Ester: de orar antes de agir, de agir mesmo com medo, e de confiar que tu me colocaste onde estou de propósito. Amém.",
+  frase:"Talvez eu esteja aqui para um momento como este.",
+  pergunta:"Que situação à sua volta pode ser o “momento como este” da sua vida?"}},
+
+ {re:/d[eé]bora/i, e:{
+  titulo:"Débora — liderança que nasce de ouvir a Deus", ref:"Juízes 4–5",
+  coracao:"Débora julgava Israel debaixo de uma palmeira — profetisa e líder num tempo duro. A liderança dela não nasceu de imposição, nasceu de ouvir a Deus.",
+  historia:"Num tempo de opressão, o povo subia até Débora para buscar direção, porque nela havia palavra de Deus. Foi ela quem chamou Baraque para a batalha — e ele só aceitou ir se ela fosse junto. Débora foi, a vitória veio, e ela transformou tudo em cântico de louvor.",
+  vida:[
+   ["Lidere de onde você está","a palmeira de Débora pode ser a sua sala, o seu grupo de mulheres, a sua mesa de trabalho. Influência fiel não precisa de palco."],
+   ["Firmeza com fé","dá para ser firme sem ser dura. A autoridade de Débora vinha de intimidade com Deus, não de gritos."],
+   ["Cante as vitórias","depois da batalha, Débora cantou. Registre e celebre o que Deus fizer — gratidão consolida a vitória no coração."]],
+  oracao:"Senhor, faz de mim uma mulher que primeiro te ouve e depois fala. Dá-me firmeza com mansidão para guiar quem tu confiaste a mim. Amém.",
+  frase:"Deus me dá voz e firmeza para aquilo que ele me confiou.",
+  pergunta:"Quem Deus tem colocado debaixo da sua “palmeira” para você encorajar?"}},
+
+ {re:/\bmaria\b/i, e:{
+  titulo:"Maria — a entrega que muda a história", ref:"Lucas 1",
+  coracao:"“Eis aqui a serva do Senhor.” Maria entregou a Deus o que tinha de mais precioso: os próprios planos. Entrega é dizer sim sem ver o caminho inteiro.",
+  historia:"Uma jovem simples de Nazaré recebe a visita de um anjo e uma notícia que mudaria tudo — os planos de casamento, a reputação, a vida inteira. Maria pergunta, pondera, e então se entrega: “faça-se em mim segundo a tua palavra”. Depois transforma o medo em louvor no Magnificat, e guarda cada momento no coração — da manjedoura à cruz.",
+  vida:[
+   ["Um sim de cada vez","você não precisa entender o plano inteiro para dar o próximo passo. A fé de Maria foi um sim por vez."],
+   ["Guarde no coração","Maria “guardava todas estas coisas, meditando-as”. Anote o que Deus tem feito; nos dias difíceis, releia."],
+   ["Entrega não é passividade","Maria cantou, caminhou, permaneceu ao pé da cruz. Entregar-se a Deus é coragem em movimento."]],
+  oracao:"Senhor, eis-me aqui. Mesmo sem ver o caminho inteiro, eu digo sim aos teus planos. Faça-se em mim segundo a tua palavra. Amém.",
+  frase:"Faça-se em mim segundo a tua palavra.",
+  pergunta:"Que plano seu precisa ser entregue para o plano de Deus caber na sua vida?"}},
+
+ {re:/abigail/i, e:{
+  titulo:"Abigail — sabedoria que desarma", ref:"1 Samuel 25",
+  coracao:"Abigail impediu uma tragédia com sabedoria e mansidão. Num casamento difícil, agiu rápido, falou com graça e mudou a história.",
+  historia:"Casada com Nabal — um homem descrito como duro e insensato — Abigail soube que ele havia insultado Davi e que quatrocentos homens armados vinham a caminho. Ela agiu depressa: preparou provisões, foi ao encontro de Davi e falou com tanta sabedoria que ele reconheceu: “bendito o teu conselho”. Uma mulher mansa desarmou um exército.",
+  vida:[
+   ["Sabedoria age rápido","Abigail não ficou paralisada reclamando da situação; fez o que estava ao alcance dela. Qual é o passo possível hoje?"],
+   ["Palavras mansas desarmam","“a resposta branda desvia o furor”. Na próxima tensão, experimente a mansidão firme de Abigail — ela não é fraqueza, é estratégia de Deus."],
+   ["Deus vê a sua posição difícil","Abigail vivia uma realidade dura, e Deus cuidou do desfecho. Ele também vê o que você carrega em silêncio."]],
+  oracao:"Senhor, dá-me a prontidão e a mansidão de Abigail: agir com sabedoria, falar com graça e confiar a ti os desfechos que não estão nas minhas mãos. Amém.",
+  frase:"Sabedoria e mansidão também são coragem.",
+  pergunta:"Que situação tensa pode mudar se você chegar com a mansidão de Abigail?"}}
+];
+
+function generico(pergunta){
+  return estudoMd({
+    titulo:pergunta.charAt(0).toUpperCase()+pergunta.slice(1),
+    ref:"Um estudo para o seu coração",
+    coracao:"Que bom que você trouxe isso para cá. Não existe tema pequeno quando ele toca o seu coração — e a Palavra tem luz para ele: “Lâmpada para os meus pés é a tua palavra e luz para o meu caminho” (Salmos 119:105).",
+    historia:"Do início ao fim, a Bíblia fala da vida como ela é: alegrias, esperas, perdas, recomeços. Em cada página, Deus se apresenta como quem caminha junto — não um Deus distante, mas “socorro bem presente na angústia” (Salmos 46:1). O tema que você trouxe também cabe nessa conversa.",
+    vida:[
+     ["Comece pela Palavra","separe um momento hoje para ler um salmo com calma, sem pressa. Deixe uma frase ficar com você."],
+     ["Fale com Deus sobre isso","conte a ele exatamente o que você me perguntou, com as suas palavras. Oração é conversa, não cerimônia."],
+     ["Dê um passo pequeno","escolha uma atitude concreta ainda hoje, por menor que seja. Fé cresce em passos possíveis."]],
+    oracao:"Senhor, tu conheces o que me trouxe até aqui. Fala comigo pela tua Palavra e guia os meus passos nesse tema. Eu confio em ti. Amém.",
+    frase:"A tua palavra é lâmpada para os meus pés.",
+    pergunta:null
+  },"Estudo de demonstração — no app completo, a IA prepara na hora um estudo inteiro e específico sobre “"+pergunta+"”, com a voz do Entre Elas.");
+}
+
+function escolherEstudo(texto){
+  for(var i=0;i<ESTUDOS.length;i++){ if(ESTUDOS[i].re.test(texto)) return estudoMd(ESTUDOS[i].e); }
+  return generico(texto);
+}
+
+/* ---------- Lógica do painel (mesma interface do app final) ---------- */
+var elasMessages=[], digitando=null;
+window.elasSetStudying=function(on){ var p=el("gmEntreElas"); if(!p) return; if(on) p.classList.add("studying"); else p.classList.remove("studying"); };
+window.elasNovo=function(){
+  if(digitando){ clearInterval(digitando); digitando=null; }
+  elasMessages=[]; var c=el("elasChat"); if(c) c.innerHTML="";
+  window.elasSetStudying(false);
+  var q=document.querySelector("#gmEntreElas .rs-cinput"); if(q) q.value="";
+  var p=el("gmEntreElas"); if(p) p.scrollTo({top:0,behavior:"smooth"});
+};
+window.elasSend=function(texto){
+  texto=(texto||"").trim(); if(!texto) return;
+  var chat=el("elasChat"); if(!chat) return;
+  if(digitando){ clearInterval(digitando); digitando=null; }
+  window.elasSetStudying(true);
+  elasMessages.push({role:"user",content:texto});
+  chat.insertAdjacentHTML("beforeend",'<div class="elas-msg elas-user"><div class="elas-ubub">'+esc(texto)+'</div></div>');
+  var wrap=document.createElement("div"); wrap.className="elas-msg elas-gam";
+  wrap.innerHTML='<div class="elas-bubble"><div class="elas-typing"><span></span><span></span><span></span></div></div>';
+  chat.appendChild(wrap);
+  var bubble=wrap.querySelector(".elas-bubble");
+  try{ wrap.scrollIntoView({behavior:"smooth",block:"start"}); }catch(e){}
+  var estudo=escolherEstudo(texto);
+  var partes=estudo.split(/(\s+)/), i=0, acc="";
+  setTimeout(function(){
+    bubble.innerHTML="";
+    digitando=setInterval(function(){
+      var passo=4;
+      while(passo-->0 && i<partes.length){ acc+=partes[i++]; }
+      bubble.innerHTML=md(acc);
+      if(i>=partes.length){
+        clearInterval(digitando); digitando=null;
+        elasMessages.push({role:"assistant",content:acc});
+      }
+    },28);
+  },900);
+};
+
+/* ---------- Toques do mostruário ---------- */
+function toast(msg){
+  var t=document.createElement("div"); t.className="elas-toast"; t.textContent=msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.classList.add("on"); },20);
+  setTimeout(function(){ t.classList.remove("on"); setTimeout(function(){ t.remove(); },400); },3400);
+}
+window.elasEmBreve=function(){ toast("A Sala ao vivo faz parte do app completo — ela vem na próxima etapa."); return false; };
+
+/* ---------- Devocional diária (motor no modelo da Sala: link público, sem login) ---------- */
+var DEVO_I=devoIndice(null), DEVO=DEVOS[DEVO_I];
+function preencherDevoHome(){
+  var v=el("devoVerse"), r=el("devoResumo"), dt=el("devoData");
+  if(v) v.innerHTML="“"+esc(DEVO.verso)+"”<span class=\"rs-devo-ref\">"+esc(DEVO.ref)+"</span>";
+  if(r) r.textContent=DEVO.reflexao[0];
+  if(dt) dt.textContent="· "+devoDataLonga();
+}
+window.elasAbrirDevo=function(){
+  var w=el("devoWrap"); if(!w) return;
+  var d=DEVO;
+  w.innerHTML='<div class="devo-full">'
+   +'<div class="dv-kicker">Devocional diária</div>'
+   +'<div class="dv-data">'+esc(devoDataLonga())+'</div>'
+   +'<h2>'+esc(d.titulo)+'</h2>'
+   +'<p class="dv-verse">“'+esc(d.verso)+'”<span class="dv-ref">'+esc(d.ref)+'</span></p>'
+   +d.reflexao.map(function(p){return '<p class="dv-p">'+esc(p)+'</p>';}).join("")
+   +'<div class="dv-bloco"><b>Uma oração</b><p class="dv-oracao">'+esc(d.oracao)+'</p></div>'
+   +'<div class="dv-bloco"><b>Para refletir</b><p class="dv-p" style="margin:0">'+esc(d.pergunta)+'</p></div>'
+   +'<p class="dv-frase">“'+esc(d.frase)+'”</p>'
+   +'<div class="devo-share">'
+   +'<button type="button" class="rs-devo-btn devo-btn-zap" onclick="elasZapDevo()">Enviar no WhatsApp</button>'
+   +'<button type="button" class="rs-devo-btn ghost" onclick="elasCopiarDevo()">Copiar texto</button>'
+   +'<button type="button" class="rs-devo-btn ghost" onclick="devoBaixarCard(DEVOS['+DEVO_I+'])">Baixar card</button>'
+   +'<button type="button" class="rs-devo-btn ghost" onclick="elasVerComoAmiga()">Ver como sua amiga recebe</button>'
+   +'</div>'
+   +'<p class="devo-nota">No app completo, o devocional é novo todos os dias e o link abre direto no celular dela — como a Sala do Gamaliel: sem conta, sem instalar nada.</p>'
+   +'</div>';
+  var view=el("elasDevoView"); if(view){ view.classList.add("open"); view.scrollTo({top:0}); }
+};
+window.elasFecharDevo=function(){ var v=el("elasDevoView"); if(v) v.classList.remove("open"); };
+window.elasZapDevo=function(){
+  var texto=devoTextoZap(DEVO,null);
+  window.open("https://wa.me/?text="+encodeURIComponent(texto),"_blank");
+};
+window.elasCopiarDevo=function(){
+  var texto=devoTextoZap(DEVO,null);
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(function(){ toast("Devocional copiado — é só colar e enviar."); },function(){ toast("Não consegui copiar automaticamente."); }); }
+  else toast("Copie pelo menu do navegador.");
+};
+window.elasVerComoAmiga=function(){ window.open("devocional.html?d="+DEVO_I,"_blank"); };
+preencherDevoHome();
+})();
+</script>
+</body>
+</html>

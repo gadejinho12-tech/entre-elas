@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devocional de hoje — Entre Elas</title>
+<meta name="description" content="Um devocional para o seu coração. Entre Elas — um tesouro para a sua alma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#a8253c;--rose-deep:#8a1a2c;--rose-lt:#cf7c86;--gold:#c9a85c;--goldlt:#e8d093;--blush:#fbefec;--panel:#fffbf8;--edge:#efd6cf;--ink:#4b3a42;--ink-soft:#8a7079;--ink-faint:#b39aa4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Spectral',Georgia,serif;color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(900px 460px at 80% -10%,rgba(189,154,82,.16),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(110,39,48,.08),transparent 55%),#f6ece4}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:11px;padding:12px 18px;
+  background:linear-gradient(180deg,rgba(255,251,248,.96),rgba(246,236,228,.85));backdrop-filter:blur(4px);border-bottom:1px solid var(--edge)}
+.seal{width:38px;height:38px;flex:none}
+.top .t{flex:1;min-width:0}
+.top .t b{font-family:'EB Garamond',serif;font-size:18px;display:block;line-height:1.1;color:var(--rose-deep)}
+.top .t span{font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.wrap{max-width:640px;margin:0 auto;padding:30px 18px 40px}
+.card{background:linear-gradient(180deg,#fdf4f0,var(--blush));border:1px solid var(--edge);border-radius:22px;
+  padding:clamp(26px,5vw,44px) clamp(20px,4vw,40px);box-shadow:0 2px 4px rgba(60,46,20,.08),0 18px 48px rgba(60,46,20,.14)}
+.kicker{text-align:center;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:600}
+.data{text-align:center;font-size:12px;color:var(--ink-faint);margin-top:5px}
+h1{font-family:'EB Garamond',serif;font-weight:600;font-size:clamp(30px,6vw,40px);color:var(--rose-deep);text-align:center;line-height:1.08;margin:14px 0 4px}
+.verse{font-family:'EB Garamond',serif;font-style:italic;font-size:clamp(19px,3vw,22px);color:var(--rose);text-align:center;max-width:480px;margin:18px auto 0;line-height:1.42}
+.ref{display:block;font-family:'Spectral',serif;font-style:normal;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-faint);margin-top:8px}
+.rule{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--rose-lt);margin:22px 0 4px}
+.rule::before,.rule::after{content:"";height:1px;flex:0 0 70px;background:linear-gradient(90deg,transparent,var(--rose-lt))}
+.rule::after{transform:scaleX(-1)}
+.p{font-size:15.5px;line-height:1.75;margin:16px 0;color:#5c4750}
+.bloco{background:linear-gradient(160deg,#fff7f2,var(--panel));border:1px solid var(--edge);border-radius:16px;padding:18px 22px;margin:22px 0 0;box-shadow:0 14px 34px -26px rgba(150,42,54,.5)}
+.bloco b{font-family:'EB Garamond',serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);display:block;margin-bottom:8px}
+.oracao{font-style:italic;font-size:14.5px;line-height:1.68;color:#6d5560}
+.frase{font-family:'EB Garamond',serif;font-style:italic;font-size:20px;color:var(--rose-deep);text-align:center;margin:26px auto 0;max-width:440px;line-height:1.4}
+.share{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
+.btn{font-family:'EB Garamond',serif;font-size:13.5px;letter-spacing:.03em;color:#fff6f2;background:linear-gradient(180deg,var(--rose),var(--rose-deep));
+  border:none;border-radius:22px;padding:10px 20px;cursor:pointer;box-shadow:0 12px 26px -14px rgba(150,42,54,.6)}
+.btn:hover{transform:translateY(-2px)}
+.btn.zap{background:linear-gradient(180deg,#2ea34a,#1f7a35)}
+.btn.ghost{background:transparent;color:var(--rose);border:1px solid var(--edge);box-shadow:none}
+.btn.ghost:hover{background:var(--panel)}
+.conv{max-width:640px;margin:26px auto 0;padding:0 18px}
+.conv a{display:flex;align-items:center;gap:13px;text-decoration:none;background:linear-gradient(180deg,#fffdfb,#fbeee9);
+  border:1px solid var(--edge);border-radius:16px;padding:14px 18px;box-shadow:0 12px 30px -22px rgba(150,42,54,.5)}
+.conv .g{width:38px;height:38px;flex:none}
+.conv b{font-family:'EB Garamond',serif;color:var(--rose-deep);font-size:18px;display:block;line-height:1.15}
+.conv span.s{font-size:12.5px;color:var(--ink-soft)}
+.conv .cta{flex:none;background:linear-gradient(180deg,var(--rose),var(--rose-deep));color:#fff6f2;border-radius:10px;padding:9px 13px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.foot{text-align:center;font-size:11px;color:var(--ink-faint);padding:18px;font-style:italic}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:50;opacity:0;transition:.35s;
+  background:linear-gradient(180deg,var(--rose),var(--rose-deep));color:#fff6f2;font-family:'EB Garamond',serif;font-size:14px;
+  padding:10px 20px;border-radius:22px;box-shadow:0 16px 36px -14px rgba(150,42,54,.7);max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="top">
+  <svg class="seal" viewBox="0 0 104 104" aria-hidden="true"><g transform="translate(52,50)" stroke="#7d1a2b" stroke-width="1.4" stroke-linejoin="round"><polygon points="-28,-10 -17,-24 17,-24 28,-10 0,30" fill="#c0304a"/><polygon points="-17,-24 17,-24 28,-10 -28,-10" fill="#d94a63" stroke-width="0.8"/><polygon points="-28,-10 -17,-24 0,-10" fill="#e86b81" stroke-width="0.8"/><polygon points="28,-10 17,-24 0,-10" fill="#e86b81" stroke-width="0.8"/><polygon points="-28,-10 0,-10 0,30" fill="#a8253c" stroke-width="0.8"/><polygon points="28,-10 0,-10 0,30" fill="#b12a42" stroke-width="0.8"/><circle cx="-9" cy="-16" r="2.2" fill="#ffe0e6" stroke="none" opacity="0.9"/></g></svg>
+  <div class="t"><b>Entre Elas</b><span>Devocional diária</span></div>
+</div>
+
+<div class="wrap"><div class="card" id="card">
+  <p style="text-align:center;color:var(--ink-faint)">Carregando o devocional…</p>
+</div></div>
+
+<div class="conv">
+  <a href="index.html">
+    <svg class="g" viewBox="0 0 104 104" aria-hidden="true"><g transform="translate(52,50)" stroke="#7d1a2b" stroke-width="1.4" stroke-linejoin="round"><polygon points="-28,-10 -17,-24 17,-24 28,-10 0,30" fill="#c0304a"/><polygon points="-17,-24 17,-24 28,-10 -28,-10" fill="#d94a63" stroke-width="0.8"/><polygon points="-28,-10 0,-10 0,30" fill="#a8253c" stroke-width="0.8"/><polygon points="28,-10 0,-10 0,30" fill="#b12a42" stroke-width="0.8"/></g></svg>
+    <span style="flex:1;min-width:0"><b>Feito com Entre Elas</b><span class="s">Estudo bíblico e devocional para a mulher cristã — um tesouro para a sua alma.</span></span>
+    <span class="cta">Conhecer →</span>
+  </a>
+</div>
+<div class="foot">“Mulher virtuosa, quem a achará? O seu valor muito excede o de rubis.” — Provérbios 31:10</div>
+
+<script>
+/* ===== Entre Elas — devocionais da semana (compartilhado entre index.html e devocional.html) =====
+   No app final, o devocional é gerado diariamente pela IA com a voz do Entre Elas;
+   aqui, um por dia da semana para a demonstração. */
+var DEVOS=[
+ {titulo:"Aquieta, alma minha", ref:"Salmos 46:10",
+  verso:"Aquietai-vos e sabei que eu sou Deus.",
+  reflexao:[
+   "Há descanso em confiar. Quando o coração se aquieta diante do Senhor, o medo perde a voz e a alma encontra abrigo. Não é o silêncio de quem desistiu — é o silêncio de quem sabe em quem confiou.",
+   "Hoje é dia de parar de correr por dentro. Deus não pede que você resolva tudo antes de descansar; ele pede que você descanse justamente para lembrar que quem resolve é ele. Entregue nas mãos dele aquilo que você não consegue controlar — e repare como a alma respira."],
+  oracao:"Senhor, ensina o meu coração a repousar em ti. Quando eu não puder controlar o amanhã, que eu me lembre de que tu cuidas de mim com fidelidade e ternura. Amém.",
+  pergunta:"O que você precisa soltar hoje para conseguir se aquietar diante de Deus?",
+  frase:"Eu me aquieto, porque sei quem é o meu Deus."},
+
+ {titulo:"Novas a cada manhã", ref:"Lamentações 3:22-23",
+  verso:"As misericórdias do Senhor são a causa de não sermos consumidos; renovam-se a cada manhã. Grande é a tua fidelidade.",
+  reflexao:[
+   "A semana começa e, com ela, a lista: casa, trabalho, gente que depende de você. Antes de olhar para a lista, olhe para isto: a misericórdia de Deus acordou antes de você. Ela já está nova, inteira, esperando.",
+   "Quem escreveu essas palavras não vivia dias fáceis — Lamentações nasce no meio das ruínas. E foi ali, no cenário mais difícil, que a fé enxergou: a fidelidade de Deus chega antes da nossa força. Você não começa esta semana sozinha."],
+  oracao:"Senhor, obrigada porque as tuas misericórdias são novas hoje. Antes da minha força, chega a tua fidelidade. Caminha comigo nesta semana. Amém.",
+  pergunta:"Qual misericórdia de Deus você já consegue enxergar nesta manhã?",
+  frase:"A fidelidade de Deus chega antes do meu cansaço."},
+
+ {titulo:"Confia de todo o coração", ref:"Provérbios 3:5-6",
+  verso:"Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento. Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.",
+  reflexao:[
+   "Tem decisão que a gente revira de todos os lados e o entendimento não alcança. Este provérbio não manda desligar a cabeça — manda apoiar o peso da vida no lugar certo. “Estribar-se” é isso: onde você se apoia quando cansa.",
+   "Reconhecer a Deus “em todos os caminhos” é chamá-lo para as decisões pequenas também: a conversa difícil, a escolha da semana, o sim e o não de cada dia. Vereda endireitada não é vida sem curva — é caminho com companhia certa."],
+  oracao:"Senhor, eu te entrego as decisões que estão na minha mesa. Não quero me apoiar só no que eu entendo; quero me apoiar em ti. Endireita as minhas veredas. Amém.",
+  pergunta:"Que decisão você tem carregado sozinha que precisa ser entregue hoje?",
+  frase:"Eu me apoio no Senhor, não só no que eu entendo."},
+
+ {titulo:"Não temas — eu sou contigo", ref:"Isaías 41:10",
+  verso:"Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.",
+  reflexao:[
+   "Repare que Deus não diz “não temas, porque nada vai acontecer”. Ele diz: “não temas, porque eu sou contigo”. A coragem da mulher cristã não vem de garantias — vem de companhia.",
+   "Três verbos para guardar no bolso hoje: fortaleço, ajudo, sustento. No meio do dia, quando o medo tentar falar mais alto, responda com eles. A mão que sustenta você não treme."],
+  oracao:"Senhor, quando o medo chegar hoje, lembra-me: tu és comigo. Fortalece, ajuda e sustenta esta tua filha. Amém.",
+  pergunta:"Em qual situação o medo tem falado mais alto que a promessa de Deus?",
+  frase:"Não temo: o meu Deus é comigo."},
+
+ {titulo:"Vem descansar", ref:"Mateus 11:28",
+  verso:"Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.",
+  reflexao:[
+   "Jesus não disse “vinde a mim quando estiverem resolvidas”. O convite é para as cansadas e sobrecarregadas — exatamente como a gente chega na quinta-feira, com a semana pesando nos ombros.",
+   "Alívio, aqui, não é fugir das responsabilidades: é trocar de jugo. Com Jesus, o mesmo dia pesa diferente, porque você não o carrega sozinha. Antes de terminar as tarefas de hoje, aceite o convite: vá a ele primeiro."],
+  oracao:"Jesus, eu venho do jeito que estou: cansada. Recebe o meu peso e me dá o teu descanso. Ensina-me a caminhar contigo, no teu ritmo. Amém.",
+  pergunta:"O que significaria, hoje, “ir a Jesus” antes de terminar a sua lista?",
+  frase:"Eu não carrego o meu dia sozinha."},
+
+ {titulo:"O meu pastor", ref:"Salmos 23:1",
+  verso:"O Senhor é o meu pastor; nada me faltará.",
+  reflexao:[
+   "“Nada me faltará” não é promessa de vida sem falta — é confiança de que, com o Pastor, o essencial nunca falta: direção, sustento, companhia no vale, mesa preparada.",
+   "Davi escreveu isso conhecendo os dois lados: os pastos verdes e o vale da sombra. Em ambos, o mesmo Pastor. Sexta-feira é um bom dia para olhar para trás e nomear onde ele guiou você nesta semana — e agradecer."],
+  oracao:"Senhor, tu és o meu pastor. Obrigada por cada pasto verde e por cada vale em que não me deixaste só. Eu confio o meu caminho a ti. Amém.",
+  pergunta:"Olhando a semana, onde você percebe que o Pastor esteve guiando você?",
+  frase:"O Senhor é o meu pastor — e isso me basta."},
+
+ {titulo:"Obra em andamento", ref:"Filipenses 1:6",
+  verso:"Aquele que começou a boa obra em vós há de completá-la até ao dia de Cristo Jesus.",
+  reflexao:[
+   "Talvez a semana não tenha terminado como você planejou. Tem coisa pela metade, oração ainda sem resposta, mudança que não veio. Respira: em você há uma obra em andamento — e o construtor não abandona obra.",
+   "O que Deus começou na sua vida, ele mesmo se comprometeu a completar. Sábado é dia de descansar também disso: da cobrança de já estar pronta. Você está sendo formada, com paciência e amor, pelas mãos que nunca desistem."],
+  oracao:"Senhor, obrigada porque tu não desistes da obra que começaste em mim. Onde eu me cobro, tu me formas. Completa em mim o que só tu podes completar. Amém.",
+  pergunta:"Em que área você precisa trocar a cobrança pela confiança de que Deus está agindo?",
+  frase:"Eu sou obra em andamento nas mãos de quem não desiste."}
+];
+
+function devoIndice(param){
+  var i=NaN;
+  if(param!==null&&param!==undefined&&param!=="") i=parseInt(param,10);
+  if(!(i>=0&&i<=6)) i=(new Date()).getDay();
+  return i;
+}
+function devoDataLonga(){
+  try{ var s=(new Date()).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"}); return s.charAt(0).toUpperCase()+s.slice(1); }
+  catch(e){ return ""; }
+}
+function devoTextoZap(d,link){
+  var t="“"+d.verso+"” ("+d.ref+")\n\n"+d.titulo+" — o devocional de hoje no Entre Elas.\n\n"+d.reflexao[0];
+  t+="\n\nUm tesouro para a sua alma.";
+  if(link) t+="\n"+link;
+  return t;
+}
+/* Card 1080x1350 para stories/status — desenhado na hora, sem servidor */
+function devoCardPng(d){
+  var c=document.createElement("canvas"); c.width=1080; c.height=1350;
+  var g=c.getContext("2d");
+  var grad=g.createLinearGradient(0,0,0,1350);
+  grad.addColorStop(0,"#8a1a2c"); grad.addColorStop(.55,"#a8253c"); grad.addColorStop(1,"#5e131f");
+  g.fillStyle=grad; g.fillRect(0,0,1080,1350);
+  g.strokeStyle="#c9a85c"; g.lineWidth=5; g.strokeRect(52,52,976,1246);
+  g.strokeStyle="rgba(232,208,147,.4)"; g.lineWidth=2; g.strokeRect(70,70,940,1210);
+  /* gema */
+  g.save(); g.translate(540,210);
+  g.beginPath(); g.moveTo(-64,-18); g.lineTo(-38,-52); g.lineTo(38,-52); g.lineTo(64,-18); g.lineTo(0,66); g.closePath();
+  g.fillStyle="#d94a63"; g.fill(); g.strokeStyle="#e8d093"; g.lineWidth=3; g.stroke();
+  g.beginPath(); g.moveTo(-64,-18); g.lineTo(64,-18); g.strokeStyle="rgba(232,208,147,.7)"; g.lineWidth=2; g.stroke();
+  g.beginPath(); g.moveTo(0,-18); g.lineTo(0,66); g.stroke();
+  g.restore();
+  g.textAlign="center";
+  g.fillStyle="#e8d093"; g.font="600 27px Georgia";
+  g.fillText("E N T R E   E L A S   ·   D E V O C I O N A L",540,352);
+  function wrap(texto,maxW,fonte){
+    g.font=fonte; var palavras=texto.split(" "),linhas=[],lin="";
+    for(var i=0;i<palavras.length;i++){
+      var t=lin?lin+" "+palavras[i]:palavras[i];
+      if(g.measureText(t).width>maxW&&lin){ linhas.push(lin); lin=palavras[i]; } else lin=t;
+    }
+    if(lin) linhas.push(lin); return linhas;
+  }
+  var fonteVerso="italic 600 52px Georgia";
+  var linhas=wrap("“"+d.verso+"”",860,fonteVerso);
+  if(linhas.length>7){ fonteVerso="italic 600 44px Georgia"; linhas=wrap("“"+d.verso+"”",880,fonteVerso); }
+  var lh=(fonteVerso.indexOf("44px")>=0)?60:70;
+  var y0=Math.max(470,700-Math.round(linhas.length*lh/2));
+  g.fillStyle="#fff6f2"; g.font=fonteVerso;
+  for(var i=0;i<linhas.length;i++){ g.fillText(linhas[i],540,y0+i*lh); }
+  var yRef=y0+linhas.length*lh+26;
+  g.fillStyle="#e8d093"; g.font="600 30px Georgia"; g.fillText(d.ref.toUpperCase(),540,yRef);
+  /* divisor */
+  g.strokeStyle="rgba(232,208,147,.55)"; g.lineWidth=2;
+  g.beginPath(); g.moveTo(390,yRef+52); g.lineTo(690,yRef+52); g.stroke();
+  g.fillStyle="#f3c9cf"; g.font="italic 34px Georgia";
+  var lf=wrap(d.frase,820,"italic 34px Georgia");
+  for(var j=0;j<lf.length;j++){ g.fillText(lf[j],540,yRef+118+j*46); }
+  g.fillStyle="#e8d093"; g.font="600 26px Georgia";
+  g.fillText("Um tesouro para a sua alma",540,1222);
+  return c.toDataURL("image/png");
+}
+function devoBaixarCard(d){
+  var a=document.createElement("a");
+  a.download="devocional-entre-elas.png";
+  a.href=devoCardPng(d);
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+</script>
+<script>
+(function(){
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+  function toast(msg){
+    var t=document.createElement("div"); t.className="toast"; t.textContent=msg;
+    document.body.appendChild(t);
+    setTimeout(function(){ t.classList.add("on"); },20);
+    setTimeout(function(){ t.classList.remove("on"); setTimeout(function(){ t.remove(); },400); },3400);
+  }
+  var i=devoIndice(new URLSearchParams(location.search).get("d"));
+  var d=DEVOS[i];
+  document.title=d.titulo+" — Entre Elas";
+  document.getElementById("card").innerHTML=
+    '<div class="kicker">Devocional de hoje</div>'
+   +'<div class="data">'+esc(devoDataLonga())+'</div>'
+   +'<h1>'+esc(d.titulo)+'</h1>'
+   +'<p class="verse">“'+esc(d.verso)+'”<span class="ref">'+esc(d.ref)+'</span></p>'
+   +'<div class="rule"><svg width="26" height="18" viewBox="0 0 26 18"><path d="M13 2c3 3 3 8 0 11-3-3-3-8 0-11z" fill="#cf7c86"/><path d="M13 13c4-1 8 1 10 4-4 1-8-1-10-4zM13 13c-4-1-8 1-10 4 4 1 8-1 10-4z" fill="#eab4ac"/></svg></div>'
+   +d.reflexao.map(function(p){return '<p class="p">'+esc(p)+'</p>';}).join("")
+   +'<div class="bloco"><b>Uma oração</b><p class="oracao">'+esc(d.oracao)+'</p></div>'
+   +'<div class="bloco"><b>Para refletir</b><p class="p" style="margin:0">'+esc(d.pergunta)+'</p></div>'
+   +'<p class="frase">“'+esc(d.frase)+'”</p>'
+   +'<div class="share">'
+   +'<button type="button" class="btn zap" id="bZap">Enviar no WhatsApp</button>'
+   +'<button type="button" class="btn ghost" id="bCopiar">Copiar texto</button>'
+   +'<button type="button" class="btn ghost" id="bCard">Baixar card</button>'
+   +'</div>';
+  document.getElementById("bZap").onclick=function(){ window.open("https://wa.me/?text="+encodeURIComponent(devoTextoZap(d,null)),"_blank"); };
+  document.getElementById("bCopiar").onclick=function(){
+    var t=devoTextoZap(d,null);
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(function(){ toast("Devocional copiado — é só colar e enviar."); },function(){ toast("Não consegui copiar automaticamente."); }); }
+    else toast("Copie pelo menu do navegador.");
+  };
+  document.getElementById("bCard").onclick=function(){ devoBaixarCard(d); };
+})();
+</script>
+</body>
+</html>
